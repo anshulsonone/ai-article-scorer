@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Article Scorer</title>
+  <meta name="description" content="Multi-signal article scoring: embedding originality, LLM quality rubric, spam and median-of-N AI-writing detection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">S</span> Article Scorer</div>
+    <span class="badge" id="mode">…</span>
+    <div class="spacer"></div>
+    <a class="gh" href="https://github.com/anshulsonone/ai-article-scorer" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="btn ghost theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">From InfoRead's publishing pipeline</span>
+    <h1>Should this article go live? <span class="grad">Four signals decide.</span></h1>
+    <p class="lead">Each submission is embedded and compared against everything already published, graded on an editorial rubric,
+      checked for spam, and judged three times for AI writing, using the median. Cheap checks run first and can stop
+      the pipeline before any paid model call.</p>
+  </section>
+
+  <div class="grid layout">
+    <section class="card">
+      <div class="card-h"><h2>Submission</h2><span class="sub">Pick a sample or paste your own</span></div>
+      <div class="card-b">
+        <div class="chips" id="samples"></div>
+        <p class="sample-desc muted" id="sampleDesc"></p>
+        <div class="two">
+          <div><label class="lbl" for="title">Title</label><input type="text" id="title"></div>
+          <div><label class="lbl" for="author">Author</label>
+            <select id="author">
+              <option value="u-you|You">You (new author)</option>
+              <option value="u-priya|Priya Raman">Priya Raman</option>
+              <option value="u-lena|Lena Okafor">Lena Okafor</option>
+              <option value="u-marco|Marco Bellini">Marco Bellini</option>
+              <option value="u-spam|Deals">Deals</option>
+            </select>
+          </div>
+        </div>
+        <label class="lbl" for="text" style="margin-top:12px">Article (blank line between paragraphs)</label>
+        <textarea id="text" rows="16"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="scoreBtn">Score article</button>
+          <span class="faint" id="hint" style="font-size:13px"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>Result</h2><span class="sub" id="cost"></span></div>
+      <div class="card-b" id="results"><div class="empty">Score an article to see the breakdown.</div></div>
+    </section>
+  </div>
+
+  <h3 class="section-title">Pipeline trace</h3>
+  <section class="card"><div class="card-b" id="trace"><div class="empty">Each stage, its timing and cost appear here.</div></div></section>
+
+  <h3 class="section-title">Published corpus (originality is measured against these)</h3>
+  <div class="corpus" id="corpus"></div>
+</main>
+
+<footer class="foot wrap">Built by Anshul Sonone · Offline mode uses deterministic heuristics; set <code>OPENAI_API_KEY</code> for real model calls.</footer>
+<script src="app.js"></script>
+</body>
+</html>
